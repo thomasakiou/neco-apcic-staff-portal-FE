@@ -81,6 +81,7 @@ export interface PostingData {
     to_be_posted?: number | null;
     numb_of__nites?: number | null;
     description?: string | null;
+    remark?: string | null;
     created_at?: string | null;
     updated_at?: string | null;
 }

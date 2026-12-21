@@ -219,7 +219,7 @@ export function Postings() {
                                 const station = yearPostings[0]?.station || 'N/A';
                                 const conraiss = yearPostings[0]?.conraiss || 'N/A';
 
-                                const allAssignments: { assignment: string; mandate?: string; venue?: string; description?: string; postingId?: string }[] = [];
+                                const allAssignments: { assignment: string; mandate?: string; venue?: string; description?: string; remark?: string; postingId?: string }[] = [];
                                 yearPostings.forEach(posting => {
                                     posting.assignments?.forEach((assignment, index) => {
                                         allAssignments.push({
@@ -227,6 +227,7 @@ export function Postings() {
                                             mandate: posting.mandates && posting.mandates.length > index ? String(posting.mandates[index]) : undefined,
                                             venue: posting.assignment_venue && posting.assignment_venue.length > index ? String(posting.assignment_venue[index]) : undefined,
                                             description: posting.description || undefined,
+                                            remark: posting.remark || undefined,
                                             postingId: posting.id,
                                         });
                                     });
@@ -292,6 +293,13 @@ export function Postings() {
                                                                 <div className={styles.postingField}>
                                                                     <span className={styles.fieldLabel}>Description</span>
                                                                     <p className={styles.descriptionText}>{item.description}</p>
+                                                                </div>
+                                                            )}
+
+                                                            {item.remark && (
+                                                                <div className={styles.postingField}>
+                                                                    <span className={styles.fieldLabel}>Remark</span>
+                                                                    <p className={styles.descriptionText}>{item.remark}</p>
                                                                 </div>
                                                             )}
                                                         </div>
